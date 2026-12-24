@@ -65,6 +65,10 @@
 }
 @media print {
   .code-block .code-panel[hidden] { display: block !important; }
-  .code-block .code-panel-label { display: block; }
+  .code-block-group.is-enhanced .code-panel-label { display: block; }
+  .code-block-group > .code-header { display: none; }
+  .code-header, .code-panel-label { break-after: avoid; }
+  .prose .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .prose .code-block pre code { min-width: 0; }
   .code-tabs, .code-copy { display: none !important; }
 }

@@ -13,6 +13,7 @@ eleventyNavigation:
 | Path | Purpose |
 | --- | --- |
 | `src/pages/docs/` | Markdown documentation pages |
+| `src/pages/releases/` | Markdown entries for the [release timeline](/release-notes/) |
 | `src/_includes/layouts/base.njk` | Shared HTML shell |
 | `src/_includes/layouts/docs.njk` | Shared page shell |
 | `src/_includes/macros/nav.njk` | Recursive sidebar markup |

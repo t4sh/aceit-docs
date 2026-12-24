@@ -195,13 +195,18 @@ Use native disclosure for optional detail. It works without JavaScript.
 
 The [release-notes page](/release-notes/) demonstrates a reusable, responsive timeline. Its dates and versions are sample content, not the template's release history.
 
-Use a `.njk` page to call the timeline macro. Keep entries newest first, give each an individual anchor, and use an ISO date for the machine-readable value. Each entry can contain paragraphs, lists, links, and headings. Write breaking changes and migration instructions explicitly when they apply.
+Add a Markdown file under `src/pages/releases/` for each version. The timeline sorts entries by date, formats the date in UTC, and nests each section under its release heading. Select a version badge to open its own page.
 
-```jinja title="src/pages/docs/release-notes.njk"
-{% import "macros/timeline.njk" as timeline %}
-<ol class="release-timeline" role="list">
-  {% call timeline.entry("version-1-0", "v1.0.0", "2026-04-16", "16 April 2026", "The first chapter") %}
-    <p>Describe what changed and what readers need to do.</p>
-  {% endcall %}
-</ol>
+```markdown title="src/pages/releases/1.2.1.md"
+---
+version: 1.2.1
+date: "2026-06-24"
+title: More reliable offline navigation
+---
+
+## Fixed
+
+Links to nested pages now open directly from disk.
 ```
+
+Keep the version unique. A release such as `1.2.0` gets the anchor `#version-1-2`. A patch such as `1.2.1` gets `#version-1-2-1`, with `#version-1-2-1-fixed` for its **Fixed** section. Use site-root links so they work on the timeline and the individual page.

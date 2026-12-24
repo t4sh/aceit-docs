@@ -6,6 +6,47 @@ An Eleventy documentation starter with plain Markdown, offline search, and theme
 
 ![Aceit Docs overview with its sidebar, quick start, and page outline](docs/references/preview.webp)
 
+## Optional editor and component assets
+
+Run `npm run cms:build -- --demo` to generate a browser-only Sveltia CMS demo under `out-cms/admin/`. The public site stays separate. See [editor setup and component loading](docs/agents/extensions.md) for GitHub configuration, editable content and asset rules.
+
+## Publish a collection
+
+Run `npm run collection:add -- posts` to create a posts listing and a sample Markdown entry. Add another file under `src/pages/posts/` to publish it. See the [collection recipes](docs/agents/collections.md) for projects, posts, team members, products, releases and testimonials.
+
+The showcase already has [Markdown releases](src/pages/releases/). Each version has its own page. The [timeline](src/pages/docs/release-notes.njk) derives the dates, order and anchors from front matter.
+
+## Author a section
+
+The [section reference](docs/agents/sections.md) lists article metadata, navigation, timeline entries, callouts, code blocks and code groups. Authors can keep using plain Markdown.
+
+When adding a component, describe its inputs in [sectionRegistry.json](src/_data/sectionRegistry.json). Validate data at the point of use, with `sectionInput` for Nunjucks macros or `sections.validate` for Markdown plugins. The registry also describes nested types such as navigation entries.
+
+Run `npm run sections:generate` after changing the registry. Run `npm run check:sections` to check the reference and render the site with validation enabled. Setup generates a reference for the selected mode. The full project check includes these checks.
+
+## Start a new project
+
+From the template root, choose one mode.
+
+```bash
+bash setup.sh "My Project" --minimal
+bash setup.sh "My Project" --showcase
+```
+
+Both commands create `../my-project`. Run only one per destination. To choose a different location, pass a new directory outside the template as the third argument. Its parent must exist. Setup leaves the template untouched and refuses to overwrite an existing folder.
+
+- **Minimal** keeps one Markdown homepage, the sidebar, search and themes. It omits the tutorial pages, release timeline content, sample snippets and demo social card.
+- **Showcase** includes the complete manual and its file-backed examples.
+
+```bash
+cd ../my-project
+npm ci
+npm run check
+npm run dev
+```
+
+See [troubleshooting](docs/agents/troubleshooting.md) for setup and build failures.
+
 ## Run it
 
 Requires Node.js 22 or newer.
@@ -34,24 +75,15 @@ Pushes to `main` update the Cloudflare Pages and Vercel demos linked above. To c
 
 `npm run build` writes HTML, CSS, self-hosted fonts, and small browser scripts to `out/`. Open `out/index.html` from disk or copy the folder to any static host. For a public site, set `SITE_BASE_URL` to the final URL to generate canonical links, social cards, and a sitemap. The [deployment guide](src/pages/docs/guides/deploying.md) covers GitHub Pages, Cloudflare Pages, and Vercel.
 
-`npm run check` runs the tests, builds the site, and checks that `CLAUDE.md` mirrors `AGENTS.md`.
+See the [command reference](src/pages/docs/reference/index.md#scripts) for build and verification commands.
 
 ## Add a page
 
-Create a Markdown file under `src/pages/docs/`. Directory data gives it the docs layout and adds it to the `docs` collection. Add front matter:
+Copy [packing-list.md](src/examples/packing-list.md) to `src/pages/docs/guides/packing-list.md` and run `npm run check`. Open `out/index.html`, then choose **Guides → Packing list**. The [writing guide](src/pages/docs/guides/writing-pages.md#add-a-markdown-file) includes this same file and explains how to place your own page in the sidebar.
 
-```yaml
----
-title: Your page
-description: A short summary.
-permalink: /your-page/
-eleventyNavigation:
-  key: Your page
-  order: 5
----
-```
+## Offline check
 
-Use `parent: Getting started` under `eleventyNavigation` to nest it below that page. Keys must be unique. The same collection drives the sidebar and generated search index.
+With Google Chrome installed, run `npm run check:offline`. The test builds a temporary site with the packing list example, opens it from disk with the network disabled, and follows both the sidebar link and a search result for **Rain gear**. The regular build runs without a browser.
 
 ## Customize
 
@@ -67,7 +99,7 @@ Use `parent: Getting started` under `eleventyNavigation` to nest it below that p
 
 Astro gives you more out of the box, and it's a strong choice for many docs sites. This starter stays on Eleventy because it favors plain files and a site that keeps working with little attention:
 
-- **Plain HTML you can take anywhere.** This is the main reason. The output is static HTML, CSS, and two small vanilla scripts, with no React, client framework, or bundler. Eleventy only turns your Markdown into those files, so you can copy `out/` to any static host, in any folder, or open `index.html` straight from disk. Links, fonts, and search work the same in each case. Packaging and deployment stay simple enough to hand to a coding agent.
+- **Plain HTML you can take anywhere.** This is the main reason. The output is static HTML, CSS, and small vanilla scripts, with no React, client framework, or bundler. Eleventy only turns your Markdown into those files, so you can copy `out/` to any static host, in any folder, or open `index.html` straight from disk. Links, fonts, and search work the same in each case. Packaging and deployment stay simple enough to hand to a coding agent.
 - **Set and forget.** The aim is stability: few changes between versions, and no need to update unless you need something. Eleventy's 3.x line has been the stable release since October 2024. Astro moves faster, which brings fixes and features sooner and suits projects that want to keep pace.
 - **No bundler.** There is no Vite or other bundler between your files and the site. Scripts in `src/assets/` are copied to the output unchanged and the stylesheets are joined in a fixed order, so you can read the published files directly.
 - **Markdown stays Markdown.** Pages are ordinary `.md` files, and `{{ }}` and `{% %}` appear literally, which suits documentation about templates. Raw HTML covers small components. MDX isn't used: it treats `{` and `<` as code, and in Eleventy it would be a separate React-rendered path that skips this starter's Markdown plugins.

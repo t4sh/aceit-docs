@@ -6,7 +6,26 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-test("public metadata and the preview repository link follow the build target", (t) => {
+function checkSidebarAndSearch(read) {
+  const script = read("assets/search-index.js");
+  const pages = JSON.parse(script.replace(/^window\.docsSearchIndex = /, "").replace(/;\s*$/, ""));
+  const indexed = new Set(pages.map(({ url }) => url));
+  const sidebar = read("index.html").match(/<nav aria-label="Documentation">([\s\S]*?)<\/nav>/);
+  assert.ok(sidebar, "Missing documentation sidebar");
+  const links = [...sidebar[1].matchAll(/href="([^"]+)"/g)];
+  assert.ok(links.length, "Empty documentation sidebar");
+  for (const [, href] of links) {
+    assert.doesNotMatch(href, /^(?:\/|\w+:)/, `Expected a relative sidebar link: ${href}`);
+    const { pathname } = new URL(href, "https://example.com/");
+    assert.ok(indexed.has(pathname), `Sidebar link missing from search: ${href}`);
+  }
+  for (const url of indexed) {
+    const file = url.endsWith("/") ? `${url}index.html` : url;
+    assert.match(read(decodeURIComponent(file)), /<h1\b/, url);
+  }
+}
+
+test("publishing metadata, sidebar and search links follow the build target", (t) => {
   const output = mkdtempSync(join(tmpdir(), "aceit-docs-publishing-"));
   t.after(() => rmSync(output, { recursive: true, force: true }));
   const root = fileURLToPath(new URL("../", import.meta.url));
@@ -31,6 +50,7 @@ test("public metadata and the preview repository link follow the build target", 
     VERCEL_ENV: "preview",
     VERCEL_PROJECT_PRODUCTION_URL: "aceit-docs.vercel.app",
   });
+  checkSidebarAndSearch(read);
   assert.doesNotMatch(read(page), /rel="canonical"|property="og:/);
   assert.doesNotMatch(read(page), /View repository on GitHub/);
   assert.doesNotMatch(read(page), />Edit this page<\/a>/);

@@ -1,0 +1,7 @@
+{
+  "tags": ["recipePages", "docs"],
+  "layout": "layouts/collection.njk",
+  "collectionKind": "releases",
+  "collectionLabel": "Release notes",
+  "collectionUrl": "/release-notes/"
+}

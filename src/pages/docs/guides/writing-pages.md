@@ -10,21 +10,14 @@ eleventyNavigation:
 
 ## Add a Markdown file
 
-Create a file under `src/pages/docs/`. The directory data file automatically applies the documentation layout and adds the page to the `docs` collection.
+Save this example as `src/pages/docs/guides/packing-list.md`. The directory data file applies the documentation layout and adds the page to the `docs` collection.
 
-```yaml
----
-title: Your page title
-description: A short summary for readers and search.
-permalink: /guides/your-page/
-eleventyNavigation:
-  key: Your page title
-  parent: Guides
-  order: 4
----
+```markdown file="packing-list.md"
 ```
 
 The `key` must be unique. `parent` points to another page's key. `order` controls the position among siblings. Leave out `parent` to make a top-level item.
+
+Run `npm run check` and open `out/index.html` from disk. Under **Guides**, choose **Packing list**. Searching for **Rain gear** should take you directly to that heading on the same page.
 
 ## Write content
 

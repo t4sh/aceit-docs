@@ -1,0 +1,13 @@
+{% import "macros/timeline.njk" as timeline %}
+{% if entries.length %}
+<ol class="release-timeline" role="list">
+  {% for release in entries %}
+    {% set item = release.item %}
+    {% call timeline.entry(release.anchor, "v" ~ item.data.version, release.stamp, release.dateLabel, item.data.title, item.url) %}
+      {{ item.templateContent | releaseBody(release.anchor) | safe }}
+    {% endcall %}
+  {% endfor %}
+</ol>
+{% else %}
+<p>No releases yet.</p>
+{% endif %}

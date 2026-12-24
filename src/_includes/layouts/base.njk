@@ -24,9 +24,13 @@
   {% endif %}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <script>try{const r=document.documentElement;const t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')r.dataset.theme=t;const v=localStorage.getItem('docs-preset');if({{ themePresets.presets | jsonScript | safe }}.some(item=>item.id===v))r.dataset.themeVariant=v;const p=localStorage.getItem('docs-palette');if({{ themePresets.palettes | jsonScript | safe }}.some(item=>item.id===p))r.dataset.palette=p}catch(e){}</script>
+  {% set assets = content | componentAssets %}
   <link rel="stylesheet" href="/assets/styles.css">
+  {% if "timeline" in assets %}<link rel="stylesheet" href="/assets/timeline.css">{% endif %}
+  {% if "code-blocks" in assets %}<link rel="stylesheet" href="/assets/code-blocks.css">{% endif %}
   <script defer src="/assets/app.js"></script>
-  <script defer src="/assets/code-blocks.js"></script>
+  {% if "reading" in assets %}<script defer src="/assets/reading.js"></script>{% endif %}
+  {% if "code-blocks" in assets %}<script defer src="/assets/code-blocks.js"></script>{% endif %}
 </head>
 <body>
   {{ content | safe }}

@@ -20,3 +20,10 @@ test("callouts render Markdown content and leave regular quotations alone", () =
   assert.match(html, /<div class="callout">\s*<strong>Warning<\/strong>\s*<p>Back up your data\.<\/p>\s*<\/div>/);
   assert.match(html, /<blockquote>\s*<p>A regular quotation\.<\/p>\s*<\/blockquote>/);
 });
+
+test("callouts require a registered marker and visible content", () => {
+  const markdown = new MarkdownIt().use(markdownCallouts);
+  assert.throws(() => markdown.render("> [!TPI]\n> Text"), /callout.kind/);
+  assert.throws(() => markdown.render("> [!TIP]"), /callout.body/);
+  assert.match(markdown.render("> [!TIP]\n>\n> - Details"), /<li>Details<\/li>/);
+});

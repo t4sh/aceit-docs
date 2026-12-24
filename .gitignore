@@ -1,5 +1,6 @@
 node_modules/
 out/
+out-cms/
 _site/
 .DS_Store
 

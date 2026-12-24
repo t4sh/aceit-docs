@@ -1,0 +1,114 @@
+{
+  "types": {
+    "navigation": {
+      "required": {
+        "key": "text"
+      },
+      "optional": {
+        "parent": "text",
+        "order": "number",
+        "title": "text"
+      },
+      "open": true
+    },
+    "item": {
+      "required": {
+        "url": "text",
+        "title": "text"
+      },
+      "open": true
+    }
+  },
+  "sections": [
+    {
+      "id": "docs-page",
+      "name": "Article heading and sidebar data",
+      "source": "src/_includes/layouts/docs.njk",
+      "example": "src/pages/docs/index.md",
+      "input": "Markdown front matter",
+      "required": {
+        "title": "text"
+      },
+      "optional": {
+        "description": "text",
+        "metaTitle": "text",
+        "eleventyNavigation": "navigation",
+        "starterHome": "boolean"
+      },
+      "open": true
+    },
+    {
+      "id": "sidebar",
+      "name": "Navigation list",
+      "source": "src/_includes/macros/nav.njk",
+      "example": "src/_includes/layouts/docs.njk",
+      "input": "navigation.render(items, currentUrl)",
+      "required": {
+        "items": "item[]",
+        "currentUrl": "text"
+      }
+    },
+    {
+      "id": "timeline-entry",
+      "name": "Release timeline entry",
+      "source": "src/_includes/macros/timeline.njk",
+      "example": "src/pages/docs/release-notes.njk",
+      "input": "timeline.entry(id, version, date, dateLabel, title, url)",
+      "required": {
+        "id": "id",
+        "version": "text",
+        "date": "date",
+        "dateLabel": "text",
+        "title": "text"
+      },
+      "optional": {
+        "url": "text"
+      }
+    },
+    {
+      "id": "callout",
+      "name": "Markdown callout",
+      "source": "lib/markdown-callouts.js",
+      "example": "src/pages/docs/guides/components.md",
+      "input": "> [!TIP]",
+      "required": {
+        "kind": [
+          "NOTE",
+          "TIP",
+          "IMPORTANT",
+          "WARNING",
+          "CAUTION"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "code-block",
+      "name": "Fenced code block",
+      "source": "lib/code-blocks.js",
+      "example": "src/pages/docs/guides/components.md",
+      "input": "~~~js title=\"example.js\" line-numbers",
+      "optional": {
+        "language": "text",
+        "title": "text",
+        "file": "text",
+        "highlight": "text",
+        "lineNumbers": "boolean",
+        "wrap": "boolean"
+      }
+    },
+    {
+      "id": "code-group",
+      "name": "Tabbed code examples",
+      "source": "lib/code-blocks.js",
+      "example": "src/pages/docs/guides/components.md",
+      "input": "::: code-group sync=\"package-manager\"",
+      "required": {
+        "labels": "text[]"
+      },
+      "optional": {
+        "sync": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+---
+layout: layouts/docs.njk
+---
+
+{% if not listing %}
+  <p><a href="{{ collectionUrl }}">All {{ collectionLabel }}</a></p>
+  <p>{{ collections.recipeEntries | entryByline(page.url) }}</p>
+{% endif %}
+{{ content | safe }}

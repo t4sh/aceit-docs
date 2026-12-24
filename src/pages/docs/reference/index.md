@@ -13,7 +13,8 @@ eleventyNavigation:
 | --- | --- |
 | `npm run dev` | Local preview with live reload |
 | `npm run build` | Production output in `out/` |
-| `npm run check` | Quiet build for verification |
+| `npm run check` | Test and build the site, verify navigation, links and anchors, and compare agent instructions |
+| `npm run check:offline` | Test sidebar and search links from disk in Google Chrome |
 
 ## Page data
 
@@ -21,4 +22,4 @@ Every page in `src/pages/docs/` inherits the docs layout and collection tag. Giv
 
 ## Deployment
 
-The build output is static HTML, CSS, JavaScript, and a JSON search index. Configure your host to publish `out/`. For a host that serves under a subpath, update the root-relative asset and page links before deploying.
+Publish `out/` to your static host. The build rewrites links to relative paths and writes the search index to `assets/search-index.js`, so the same folder works under a subpath and directly from disk.

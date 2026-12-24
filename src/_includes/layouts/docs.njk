@@ -27,7 +27,9 @@ layout: layouts/base.njk
           <nav aria-label="Documentation">{{ navigation.render(docsNav, page.url) }}</nav>
         </div>
         <div class="sidebar-footer">
+          {% if site.externalUrl and site.externalLabel %}
           <a class="sidebar-secondary" href="{{ site.externalUrl }}" target="_blank" rel="noopener noreferrer">{{ site.externalLabel }} {% icon "external-link" %}</a>
+          {% endif %}
           <div class="sidebar-controls">
             <details class="appearance-picker" data-appearance-picker>
               <summary class="sidebar-control" aria-label="Appearance settings" title="Appearance settings">
@@ -45,6 +47,14 @@ layout: layouts/base.njk
                   {% for palette in themePresets.palettes %}<option value="{{ palette.id }}"{% if palette.id == site.themePalette %} selected{% endif %}>{{ palette.label }}</option>{% endfor %}
                 </select>{% icon "chevron-down" %}</div>
                 <p data-palette-help>Choose a docs preset to change palettes.</p>
+                <div class="reading-setting" data-reading-setting hidden>
+                  <label for="docs-reading-width">Reading width</label>
+                  <div class="select-field"><select id="docs-reading-width">
+                    <option value="default">Template default</option>
+                    <option value="standard">66 ch</option>
+                    <option value="wide">75 ch</option>
+                  </select>{% icon "chevron-down" %}</div>
+                </div>
               </div>
             </details>
             <button class="sidebar-control theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
@@ -74,6 +84,9 @@ layout: layouts/base.njk
             {% icon "search" %}
             <span>Search</span><kbd aria-hidden="true">{% icon "command" %} K</kbd>
           </button>
+          <button class="icon-button focus-toggle" type="button" data-focus-toggle aria-pressed="false" aria-label="Focus mode" title="Enter focus mode" hidden>
+            {% icon "expand", "focus-enter" %}{% icon "collapse", "focus-exit" %}
+          </button>
           {% if publishing.githubUrl %}
             <a class="icon-button" href="{{ publishing.githubUrl | escape }}" aria-label="View repository on GitHub" title="View repository on GitHub">
               {% icon "github" %}
@@ -85,7 +98,7 @@ layout: layouts/base.njk
           {{ content | safe }}
           {% set editUrl = page.inputPath | githubEditUrl(publishing.githubRepo or site.githubRepo, publishing.githubBranch or site.githubBranch) %}
           {% if editUrl %}
-            <footer><a href="{{ editUrl | escape }}">Edit this page</a></footer>
+            <footer class="edit-page"><a href="{{ editUrl | escape }}">Edit this page</a></footer>
           {% endif %}
         </article>
         <nav class="page-nav" aria-label="Previous and next pages">

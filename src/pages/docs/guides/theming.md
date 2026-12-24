@@ -28,6 +28,10 @@ Each appearance sets `--radius-panel`. The shared scale derives small, medium, a
 
 ## Typography and rhythm
 
+In **Appearance → Reading width**, choose the template default or set a measure of 66 or 75 ch. A ch is the width of the current font’s zero, so the number of letters on a line varies. The column fits the available space on smaller screens and remembers your choice on this device.
+
+On larger screens, the **Focus mode** toolbar button hides the navigation and page outline for the current article. Press Escape or use the button again to bring them back. Use your browser’s Print command for an article-only copy with room in the margins.
+
 The shared type scale in `src/assets/css/tokens.css` follows [Fluid Functionalism's typography system](https://www.fluidfunctionalism.com/docs/typography). It has five reading roles: display (28/34), title (16/22), subtitle (14/20), body (13/20), and caption (12/16). A micro role is reserved for keyboard hints. The paired numbers are font size and line height in pixels.
 
 Every preset keeps those sizes, weights, and `--space-*` rhythm, while its font families change the character of the page:

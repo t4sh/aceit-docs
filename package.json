@@ -7,10 +7,15 @@
   "scripts": {
     "dev": "eleventy --serve --port=3001",
     "build": "eleventy",
-    "check": "npm run test && eleventy --quiet && npm run check:agent-docs",
+    "check": "npm run test && npm run check:sections && node scripts/check-links.cjs && npm run check:agent-docs",
+    "check:offline": "node --test tests/offline.browser.js",
     "sync:agent-docs": "bash scripts/sync-agent-docs.sh",
     "check:agent-docs": "bash scripts/check-agent-docs.sh",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "cms:build": "node scripts/cms.cjs",
+    "collection:add": "node scripts/add-collection.cjs",
+    "sections:generate": "node scripts/sections.cjs --write",
+    "check:sections": "node scripts/sections.cjs && eleventy --quiet"
   },
   "engines": {
     "node": ">=22"
@@ -22,9 +27,12 @@
     "@hugeicons/core-free-icons": "^4.4.0",
     "@shikijs/markdown-it": "^4.6.0",
     "@shikijs/transformers": "^4.6.0",
+    "htmlparser2": "^7.2.0",
+    "js-yaml": "^4.1.1",
     "markdown-it": "^15.0.2",
     "markdown-it-anchor": "^9.2.0",
     "markdown-it-container": "^4.0.0",
+    "playwright-core": "^1.66.1",
     "shiki": "^4.6.0"
   }
 }

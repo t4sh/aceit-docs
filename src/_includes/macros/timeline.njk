@@ -1,6 +1,7 @@
-{% macro entry(id, version, date, dateLabel, title) %}
+{% macro entry(id, version, date, dateLabel, title, url) %}
+{% set entryData = { id: id, version: version, date: date, dateLabel: dateLabel, title: title, url: url } | sectionInput("timeline-entry") %}
 <li class="release-entry">
-  <div class="release-meta"><time datetime="{{ date }}">{{ dateLabel }}</time><span class="release-version">{{ version }}</span></div>
+  <div class="release-meta"><time datetime="{{ entryData.date }}">{{ entryData.dateLabel }}</time>{% if url %}<a class="release-version" href="{{ url }}">{{ entryData.version }}</a>{% else %}<span class="release-version">{{ entryData.version }}</span>{% endif %}</div>
   <div class="release-content">
     <h2 id="{{ id }}">{{ title }}<a class="header-anchor" href="#{{ id }}" aria-label="Link to {{ title }}">{% icon "link" %}</a></h2>
     {{ caller() }}

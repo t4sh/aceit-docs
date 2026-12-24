@@ -1,3 +1,8 @@
+import assets from "./scripts/component-assets.cjs";
+import { releaseBody } from "./lib/release-body.js";
+import recipes from "./scripts/collections.cjs";
+import sections from "./scripts/sections.cjs";
+import { existsSync } from "node:fs";
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
@@ -6,9 +11,16 @@ import { createCodeBlocksPlugin } from "./lib/code-blocks.js";
 import { docHeadingMatches } from "./lib/doc-headings.js";
 import { icon } from "./lib/icons.js";
 import { relativeUrl } from "./lib/relative-urls.js";
+import { validateNavigation } from "./lib/navigation.js";
 import { githubEditUrl, jsonScript } from "./lib/template-data.js";
 
 export default async function (eleventyConfig) {
+  recipes.register(eleventyConfig);
+  eleventyConfig.addFilter("componentAssets", assets.componentAssets);
+  eleventyConfig.addFilter("releaseBody", releaseBody);
+  eleventyConfig.on("eleventy.before", sections.reload);
+  eleventyConfig.addFilter("sectionInput", sections.validate);
+
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
   eleventyConfig.addShortcode("icon", icon);
   eleventyConfig.addFilter("jsonScript", jsonScript);
@@ -35,9 +47,12 @@ export default async function (eleventyConfig) {
     .use(await createCodeBlocksPlugin());
   eleventyConfig.setLibrary("md", markdown);
 
-  eleventyConfig.addCollection("docs", (collectionApi) =>
-    collectionApi.getFilteredByTag("docs"),
-  );
+  eleventyConfig.addCollection("docs", (collectionApi) => {
+    const pages = collectionApi.getFilteredByTag("docs");
+    for (const page of pages) sections.validate(page.data, "docs-page", page.inputPath);
+    validateNavigation(pages);
+    return pages;
+  });
 
   eleventyConfig.addFilter("flattenNav", function flattenNav(nodes) {
     return nodes.flatMap((node) => [
@@ -61,9 +76,15 @@ export default async function (eleventyConfig) {
     return groups;
   });
 
+  eleventyConfig.addPassthroughCopy({ "src/assets/images/uploads": "assets/images/uploads" });
   eleventyConfig.addPassthroughCopy({ "src/assets/app.js": "assets/app.js" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/reading.js": "assets/reading.js" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/css/code-blocks.css": "assets/code-blocks.css" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/css/timeline.css": "assets/timeline.css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/code-blocks.js": "assets/code-blocks.js" });
-  eleventyConfig.addPassthroughCopy({ "src/assets/social-preview.png": "assets/social-preview.png" });
+  if (existsSync("src/assets/social-preview.png")) {
+    eleventyConfig.addPassthroughCopy({ "src/assets/social-preview.png": "assets/social-preview.png" });
+  }
   eleventyConfig.addPassthroughCopy({ "node_modules/@hugeicons/core-free-icons/LICENSE.md": "assets/licenses/hugeicons-MIT.txt" });
   eleventyConfig.addPassthroughCopy({ "node_modules/@fontsource-variable/inter/files/inter-latin-standard-normal.woff2": "assets/fonts/inter-latin-variable.woff2" });
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts" });

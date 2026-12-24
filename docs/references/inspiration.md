@@ -35,6 +35,14 @@ The [Build Awesome One comparison](https://buildawesome.one/starters/) lists the
 
 ## Visual system
 
+### Reading and print
+
+[Matter for Web](https://www.getmatter.com/web-app/) shows how a reader can move from browsing a collection to concentrating on one article. Its typography controls offer measures of about 66 and 75 characters, its toolbar can hide the surrounding panels, and its print view gives the article generous margins.
+
+Aceit Docs applies these ideas in the shared article layout. Readers can set the column width in Appearance, toggle desktop focus mode from the toolbar, and use the browser’s Print command to get the article without the navigation.
+
+### Color and typography
+
 | Reference | What to study |
 | --- | --- |
 | [shadcn/ui theming](https://ui.shadcn.com/docs/theming) | Semantic color roles and paired light/dark tokens for components. |
